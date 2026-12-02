@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>علاقتي بالسماء مصدر تميزي | المجيء الثاني - 6 ابتدائي</title>
+
+  <!-- استدعاء Tailwind CSS للتصميم المتجاوب والمرن -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- استدعاء خطوط Google العربية الواضحة والمرحة للأطفال (Cairo & Tajawal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- أيقونات Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            skyTop: '#bae6fd',
+            skyMid: '#7dd3fc',
+            skyDeep: '#0284c7',
+            navyText: '#0c4a6e',
+            navyDark: '#082f49',
+            sunGold: '#f59e0b',
+            sunBright: '#fbbf24',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* خلفية سماوية متدرجة بدرجات الأزرق المبهجة للأطفال */
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 42%, #7dd3fc 78%, #38bdf8 100%);
+      color: #0c4a6e;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* طبقة السحب الخفيفة العائمة في الخلفية */
+    .sky-clouds-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      filter: blur(1px);
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.12);
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: '';
+      position: absolute;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+    }
+
+    .cloud-1 {
+      width: 190px;
+      height: 56px;
+      top: 9%;
+      right: -210px;
+      animation: driftCloudRight 44s linear infinite;
+    }
+    .cloud-1::before {
+      width: 84px;
+      height: 84px;
+      top: -38px;
+      right: 26px;
+    }
+    .cloud-1::after {
+      width: 64px;
+      height: 64px;
+      top: -24px;
+      right: 88px;
+    }
+
+    .cloud-2 {
+      width: 150px;
+      height: 44px;
+      top: 26%;
+      left: -180px;
+      opacity: 0.62;
+      animation: driftCloudLeft 56s linear infinite;
+    }
+    .cloud-2::before {
+      width: 66px;
+      height: 66px;
+      top: -28px;
+      left: 24px;
+    }
+    .cloud-2::after {
+      width: 50px;
+      height: 50px;
+      top: -18px;
+      left: 72px;
+    }
+
+    .cloud-3 {
+      width: 220px;
+      height: 62px;
+      top: 56%;
+      right: -240px;
+      opacity: 0.58;
+      animation: driftCloudRight 64s linear 8s infinite;
+    }
+    .cloud-3::before {
+      width: 95px;
+      height: 95px;
+      top: -42px;
+      right: 34px;
+    }
+    .cloud-3::after {
+      width: 72px;
+      height: 72px;
+      top: -28px;
+      right: 105px;
+    }
+
+    .cloud-4 {
+      width: 165px;
+      height: 48px;
+      bottom: 12%;
+      left: -190px;
+      opacity: 0.65;
+      animation: driftCloudLeft 48s linear 4s infinite;
+    }
+    .cloud-4::before {
+      width: 74px;
+      height: 74px;
+      top: -32px;
+      left: 28px;
+    }
+    .cloud-4::after {
+      width: 54px;
+      height: 54px;
+      top: -20px;
+      left: 78px;
+    }
+
+    @keyframes driftCloudRight {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 300px)); }
+    }
+
+    @keyframes driftCloudLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(-100vw - 300px)); }
+    }
+
+    /* ضمان بقاء المحتوى فوق طبقة السحب */
+    header, nav, main, #toastBox {
+      position: relative;
+      z-index: 10;
+    }
+
+    #toastBox {
+      position: fixed;
+      z-index: 50;
+    }
+
+    header {
+      position: sticky;
+      z-index: 40;
+    }
+
+    /* بطاقات زجاجية سماوية شفافة وواضحة للأطفال */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 14px 34px rgba(2, 132, 199, 0.16);
+    }
+
+    .glass-card-inner {
+      background: rgba(240, 249, 255, 0.92);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.08);
+    }
+
+    /* وضع العرض على الشاشة (تكبير الخطوط وإبراز التباين) */
+    body.projection-mode .proj-text-lg {
+      font-size: 1.65rem !important;
+      line-height: 2.4rem !important;
+    }
+    body.projection-mode .proj-title {
+      font-size: 2.35rem !important;
+      line-height: 3.1rem !important;
+    }
+    body.projection-mode .proj-option {
+      font-size: 1.35rem !important;
+      padding: 1.25rem !important;
+    }
+
+    /* حركات ناعمة ومبهجة */
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 16px rgba(56, 189, 248, 0.35); }
+      50% { box-shadow: 0 0 28px rgba(251, 191, 36, 0.55); }
+    }
+    .glow-sky {
+      animation: pulseGlow 3s infinite;
+    }
+
+    /* تنسيقات الطباعة لبطاقة التحدي الأسبوعي وبطاقة البطل */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #082f49 !important;
+      }
+      .sky-clouds-layer,
+      .no-print {
+        display: none !important;
+      }
+      .print-only-area {
+        background: #ffffff !important;
+        color: #082f49 !important;
+        border: 2px solid #0284c7 !important;
+        box-shadow: none !important;
+      }
+      .print-only-area * {
+        color: #082f49 !important;
+        border-color: #0284c7 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-300 selection:text-sky-950">
+
+  <!-- سحب خفيفة متحركة في الخلفية -->
+  <div class="sky-clouds-layer aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+  </div>
+
+  <!-- رسالة تنبيه عائمة مخصصة (بديل alert) -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden no-print">
+    <div id="toastContent" class="px-6 py-3 rounded-2xl bg-sky-900/95 border-2 border-amber-300 text-sky-50 font-bold shadow-2xl flex items-center gap-3 text-sm sm:text-base">
+      <i class="fa-solid fa-cloud-sun text-amber-300"></i>
+      <span id="toastMessage">تم الحفظ بنجاح!</span>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي -->
+  <header class="sticky top-0 z-40 glass-panel border-b-2 border-sky-200/80 no-print">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- شعار وعنوان الدرس -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-500 to-amber-400 flex items-center justify-center text-white font-black text-xl shadow-md">
+          <i class="fa-solid fa-crown"></i>
+        </div>
+        <div>
+          <span class="text-xs font-extrabold text-sky-700 tracking-wide block">الصف السادس الابتدائي • أبديتي</span>
+          <h1 class="text-base sm:text-xl font-black text-sky-950 leading-tight">علاقتي بالسماء مصدر تميّزي</h1>
+        </div>
+      </div>
+
+      <!-- أزرار التحكم السريع -->
+      <div class="flex items-center gap-2">
+        <button id="toggleVerseBtn" onclick="toggleVerseBanner()" class="px-3 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 border border-sky-300 text-sky-900 text-xs sm:text-sm font-bold transition flex items-center gap-2">
+          <i class="fa-solid fa-book-bible text-blue-600"></i>
+          <span class="hidden sm:inline">آية الدرس</span>
+        </button>
+
+        <button id="projectionBtn" onclick="toggleProjectionMode()" class="px-3.5 py-2 rounded-xl bg-gradient-to-l from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs sm:text-sm font-extrabold transition shadow-md flex items-center gap-2">
+          <i class="fa-solid fa-tv"></i>
+          <span id="projectionLabel">وضع الشاشة</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- شريط آية الدرس القابل للطي -->
+    <div id="verseBanner" class="bg-sky-900/95 border-t border-sky-300/40 px-4 py-2.5 text-center transition-all">
+      <p class="text-sm sm:text-base md:text-lg font-bold text-sky-100">
+        <i class="fa-solid fa-door-open ml-2 text-amber-300"></i>
+        «أَنَا عَارِفٌ أَعْمَالَكَ. هَأَنَذَا قَدْ جَعَلْتُ أَمَامَكَ بَابًا مَفْتُوحًا وَلاَ يَسْتَطِيعُ أَحَدٌ أَنْ يُغْلِقَهُ»
+        <span class="text-amber-300 text-xs sm:text-sm mr-2">(رؤيا ٣ : ٨)</span>
+      </p>
+    </div>
+  </header>
+
+  <!-- قائمة التنقل بين المحطات -->
+  <nav class="max-w-7xl mx-auto px-4 pt-5 pb-2 no-print">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+      <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn active-tab p-3 rounded-2xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 border-2 border-blue-500 bg-gradient-to-b from-sky-500 to-blue-600 text-white shadow-lg">
+        <i class="fa-solid fa-book-open-reader"></i>
+        <span>٠. بطاقة الدرس والمراجع</span>
+      </button>
+
+      <button onclick="switchTab('dialogue')" id="tab-dialogue" class="tab-btn p-3 rounded-2xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 border border-sky-300 bg-white/80 text-sky-900 hover:bg-sky-100">
+        <i class="fa-solid fa-comments text-blue-600"></i>
+        <span>١. رحلة الحوار</span>
+      </button>
+
+      <button onclick="switchTab('talents')" id="tab-talents" class="tab-btn p-3 rounded-2xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 border border-sky-300 bg-white/80 text-sky-900 hover:bg-sky-100">
+        <i class="fa-solid fa-compass text-sky-600"></i>
+        <span>٢. مكتشف المواهب</span>
+      </button>
+
+      <button onclick="switchTab('situations')" id="tab-situations" class="tab-btn p-3 rounded-2xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 border border-sky-300 bg-white/80 text-sky-900 hover:bg-sky-100">
+        <i class="fa-solid fa-list-check text-blue-600"></i>
+        <span>٣. اختبار المواقف</span>
+      </button>
+
+      <button onclick="switchTab('personality')" id="tab-personality" class="tab-btn p-3 rounded-2xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 border border-sky-300 bg-white/80 text-sky-900 hover:bg-sky-100">
+        <i class="fa-solid fa-masks-theater text-indigo-600"></i>
+        <span>٤. اختبار الشخصية</span>
+      </button>
+
+      <button onclick="switchTab('challenge')" id="tab-challenge" class="tab-btn col-span-2 sm:col-span-1 p-3 rounded-2xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 border border-sky-300 bg-white/80 text-sky-900 hover:bg-sky-100">
+        <i class="fa-solid fa-bolt text-amber-500"></i>
+        <span>٥. لعبة التركيز والتحدي</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-7xl mx-auto px-4 py-5 pb-16">
+
+    <!-- ========================================================= -->
+    <!-- القسم التمهيدي: بطاقة الدرس الرسمية والأهداف والمراجع    -->
+    <!-- ========================================================= -->
+    <section id="section-overview" class="module-section fade-in space-y-6">
+
+      <!-- 1. البيانات الأساسية ومحور الدرس ومراجع الكتاب -->
+      <div class="glass-panel rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-sky-200">
+          <div>
+            <span class="px-3.5 py-1 rounded-full bg-sky-100 border border-sky-300 text-sky-800 font-extrabold text-xs sm:text-sm inline-block mb-2">
+              <i class="fa-regular fa-calendar ml-1.5 text-blue-600"></i>
+              الأسبوع الرابع من هاتور (ديسمبر) • أبديتي: من سفر الرؤيا - السماء إيماني
+            </span>
+            <h2 class="proj-title text-2xl sm:text-4xl font-black text-sky-950">
+              عنوان الدرس: <span class="text-blue-600">المجيء الثاني</span>
+            </h2>
+          </div>
+
+          <button onclick="switchTab('dialogue')" class="px-5 py-3 rounded-2xl bg-gradient-to-l from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-extrabold text-sm sm:text-base shadow-lg transition flex items-center gap-2 no-print">
+            <span>ابدأ رحلة الحوار مع الأولاد</span>
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+        </div>
+
+        <!-- بطاقات البيانات الأساسية -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <!-- محور الدرس -->
+          <div class="glass-card-inner rounded-2xl p-5 border-r-4 border-blue-500">
+            <div class="flex items-center gap-2.5 text-blue-700 font-extrabold text-sm mb-2">
+              <i class="fa-solid fa-bullseye text-lg"></i>
+              <span>محور الدرس</span>
+            </div>
+            <p class="proj-text-lg text-lg sm:text-xl font-black text-sky-950 leading-snug">
+              «علاقتي بالسماء مصدر تميّزي»
+            </p>
+          </div>
+
+          <!-- الشاهد الكتابي -->
+          <div class="glass-card-inner rounded-2xl p-5 border-r-4 border-sky-500">
+            <div class="flex items-center gap-2.5 text-sky-700 font-extrabold text-sm mb-2">
+              <i class="fa-solid fa-book-bible text-lg"></i>
+              <span>الشاهد الكتابي</span>
+            </div>
+            <p class="proj-text-lg text-base sm:text-lg font-extrabold text-sky-950">
+              سفر الرؤيا الأصحاح الثالث
+            </p>
+            <p class="text-xs sm:text-sm text-blue-700 font-bold mt-1">
+              آية الدرس: (رؤ ٣ : ٨)
+            </p>
+          </div>
+
+          <!-- مراجع الدرس من الكتاب -->
+          <div class="glass-card-inner rounded-2xl p-5 border-r-4 border-indigo-500">
+            <div class="flex items-center gap-2.5 text-indigo-700 font-extrabold text-sm mb-2">
+              <i class="fa-solid fa-landmark text-lg"></i>
+              <span>مراجع الدرس (من الكتاب)</span>
+            </div>
+            <p class="proj-text-lg text-sm sm:text-base font-extrabold text-sky-950 leading-relaxed">
+              كتاب «المسيح مشتهى النفوس من منظور أرثوذكسي»
+            </p>
+            <p class="text-xs sm:text-sm text-blue-800 font-bold mt-1">
+              للمتنيح مثلث الرحمات الأنبا بيشوي
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. أهداف الدرس الثلاثة (يعرف - يشعر - يتدرب) -->
+        <div class="mt-6">
+          <h3 class="text-lg sm:text-xl font-extrabold text-sky-950 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-crosshairs text-blue-600"></i>
+            <span>هدف الدرس (مساعدة الطفل أن):</span>
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- هدف: يعرف -->
+            <div class="p-5 rounded-2xl bg-sky-50/95 border-2 border-sky-200 space-y-2.5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-200/80 text-sky-800 flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-brain"></i>
+                </div>
+                <h4 class="text-lg font-black text-sky-900">١. يَعرف (الجانب المعرفي)</h4>
+              </div>
+              <ul class="space-y-2 text-sm sm:text-base text-sky-950 font-medium leading-relaxed pr-1">
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-blue-600 mt-1 text-xs"></i>
+                  <span>أن الله أعدّ له مكاناً في السماء، وأن أعماله هي التي توصله إلى هذا المكان.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-blue-600 mt-1 text-xs"></i>
+                  <span>أن من يدخل الأبدية هو من يسلك سلوك أولاد الله.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- هدف: يشعر -->
+            <div class="p-5 rounded-2xl bg-blue-50/95 border-2 border-blue-200 space-y-2.5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-200/80 text-amber-800 flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-heart"></i>
+                </div>
+                <h4 class="text-lg font-black text-blue-900">٢. يَشعر (الجانب الوجداني)</h4>
+              </div>
+              <ul class="space-y-2 text-sm sm:text-base text-sky-950 font-medium leading-relaxed pr-1">
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-amber-500 mt-1 text-xs"></i>
+                  <span>باشتياق أن يذهب إلى السماء، وأن هدفه في الحياة هو الوصول إلى الأبدية.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-amber-500 mt-1 text-xs"></i>
+                  <span>أنه مُميّز لأنه يتصرف تصرفات أولاد الله.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- هدف: يتدرب -->
+            <div class="p-5 rounded-2xl bg-indigo-50/95 border-2 border-indigo-200 space-y-2.5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-200/80 text-indigo-800 flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-person-running"></i>
+                </div>
+                <h4 class="text-lg font-black text-indigo-950">٣. يَتدرّب (الجانب السلوكي)</h4>
+              </div>
+              <ul class="space-y-2 text-sm sm:text-base text-sky-950 font-medium leading-relaxed pr-1">
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-indigo-600 mt-1 text-xs"></i>
+                  <span>أن يتوقف عن سلوك خاطئ يختاره بنفسه.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-indigo-600 mt-1 text-xs"></i>
+                  <span>أو يتمرن على سلوك جيد وينتظم في عمله طوال الأسبوع.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. المراجع العلمية والنفسية والتربوية للاختبارات والأنشطة -->
+      <div class="glass-panel rounded-3xl p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-200/80 text-sky-900 text-xs font-extrabold">التأصيل العلمي والتربوي</span>
+            <h3 class="text-xl sm:text-2xl font-black text-sky-950 mt-1.5 flex items-center gap-2">
+              <i class="fa-solid fa-graduation-cap text-blue-600"></i>
+              <span>المراجع العلمية والنفسية والتربوية للاختبارات والأنشطة</span>
+            </h3>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- مرجع 1 -->
+          <div class="glass-card-inner rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-sky-200 text-blue-800 flex items-center justify-center text-lg shrink-0 mt-0.5">
+              <i class="fa-solid fa-shapes"></i>
+            </div>
+            <div>
+              <h4 class="font-extrabold text-blue-900 text-sm sm:text-base">
+                ١. نظرية الذكاءات المتعددة (Multiple Intelligences Theory)
+              </h4>
+              <p class="text-xs text-sky-700 font-bold mt-0.5">
+                د. هوارد جاردنر — Howard Gardner, Frames of Mind (1983)
+              </p>
+              <p class="text-xs sm:text-sm text-sky-950 mt-1.5 leading-relaxed">
+                الأساس العلمي لاختبار أنماط الشخصية والمواهب في الدرس (البطل البصري/المبدع، الحركي/المبادر، الاجتماعي/المُفرِّح، التحليلي/المنظم).
+              </p>
+            </div>
+          </div>
+
+          <!-- مرجع 2 -->
+          <div class="glass-card-inner rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-blue-200 text-blue-900 flex items-center justify-center text-lg shrink-0 mt-0.5">
+              <i class="fa-solid fa-water"></i>
+            </div>
+            <div>
+              <h4 class="font-extrabold text-blue-900 text-sm sm:text-base">
+                ٢. نظرية التدفق النفسي (Flow Theory)
+              </h4>
+              <p class="text-xs text-sky-700 font-bold mt-0.5">
+                ميهالي تشيكسنتميهالي — Mihaly Csikszentmihalyi (1990)
+              </p>
+              <p class="text-xs sm:text-sm text-sky-950 mt-1.5 leading-relaxed">
+                الأساس النفسي لمؤشر «الاستمتاع ونسيان الوقت» في رادار اكتشاف المواهب، حيث يندمج الطفل في نشاط يتوافق مع قدراته.
+              </p>
+            </div>
+          </div>
+
+          <!-- مرجع 3 -->
+          <div class="glass-card-inner rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-cyan-200 text-cyan-900 flex items-center justify-center text-lg shrink-0 mt-0.5">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div>
+              <h4 class="font-extrabold text-cyan-950 text-sm sm:text-base">
+                ٣. نموذج اكتشاف نقاط القوة والمواهب (Strengths & Talent Identification)
+              </h4>
+              <p class="text-xs text-sky-700 font-bold mt-0.5">
+                علم النفس الإيجابي للناشئة (Interest, Ease, Impact)
+              </p>
+              <p class="text-xs sm:text-sm text-sky-950 mt-1.5 leading-relaxed">
+                المعتمد لاكتشاف الميول الفطرية عبر رصد الشغف، سهولة التعلم، وتقدير المحيطين، وربطها باستثمار الوزنات لخدمة الآخرين.
+              </p>
+            </div>
+          </div>
+
+          <!-- مرجع 4 -->
+          <div class="glass-card-inner rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-indigo-200 text-indigo-900 flex items-center justify-center text-lg shrink-0 mt-0.5">
+              <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+            <div>
+              <h4 class="font-extrabold text-indigo-950 text-sm sm:text-base">
+                ٤. التعلم القائم على المواقف واتخاذ القرار + سيكولوجية ٦ ابتدائي
+              </h4>
+              <p class="text-xs text-sky-700 font-bold mt-0.5">
+                Situational Judgment Assessment & Developmental Psychology (Ages 11–12)
+              </p>
+              <p class="text-xs sm:text-sm text-sky-950 mt-1.5 leading-relaxed">
+                الأساس التربوي لاختبار المواقف والتقييم الذاتي غير التنافسي، ومراعاة خصائص سن ١١–١٢ سنة في الانتقال للتفكير المجرد وبناء الهوية والاستقلالية.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- القسم الأول: رحلة الحوار التفاعلي (5 محطات)               -->
+    <!-- ========================================================= -->
+    <section id="section-dialogue" class="module-section hidden fade-in space-y-6">
+      <div class="glass-panel rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+        <!-- شريط التقدم بين الأسئلة الخمسة -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="flex items-center gap-2">
+            <span id="dialogueStepBadge" class="px-3.5 py-1 rounded-full bg-sky-100 border border-sky-300 text-blue-800 font-extrabold text-xs sm:text-sm">
+              المحطة ١ من ٥
+            </span>
+            <span class="text-xs sm:text-sm text-sky-800 font-bold">حوار تفاعلي مفتوح</span>
+          </div>
+
+          <!-- نقاط الخطوات -->
+          <div class="flex items-center gap-2" id="dialogueDots"></div>
+        </div>
+
+        <!-- محتوى بطاقة الحوار -->
+        <div id="dialogueCardContent" class="space-y-6">
+          <!-- يتم الحقن عبر JavaScript -->
+        </div>
+
+        <!-- أزرار التنقل + زر إظهار تلميح الخادم / علم النفس -->
+        <div class="mt-8 pt-5 border-t border-sky-200 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="prevDialogue()" id="prevDialogueBtn" class="px-5 py-3 rounded-2xl bg-sky-100 hover:bg-sky-200 border border-sky-300 text-sky-950 font-bold text-sm sm:text-base transition disabled:opacity-40">
+            <i class="fa-solid fa-arrow-right ml-2"></i>
+            السابق
+          </button>
+
+          <button onclick="toggleServantTip()" id="servantTipBtn" class="px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-extrabold text-sm sm:text-base transition flex items-center gap-2">
+            <i class="fa-solid fa-lightbulb text-amber-600"></i>
+            <span id="servantTipBtnText">إظهار زاوية علم النفس والربط الروحي</span>
+          </button>
+
+          <button onclick="nextDialogue()" id="nextDialogueBtn" class="px-6 py-3 rounded-2xl bg-gradient-to-l from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-extrabold text-sm sm:text-base transition shadow-lg">
+            التالي
+            <i class="fa-solid fa-arrow-left mr-2"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- القسم الثاني: مكتشف المواهب (علم النفس + التكنولوجيا)     -->
+    <!-- ========================================================= -->
+    <section id="section-talents" class="module-section hidden fade-in space-y-6">
+      <div class="glass-panel rounded-3xl p-5 sm:p-8">
+        <div class="max-w-3xl mb-6">
+          <span class="px-3 py-1 rounded-full bg-sky-100 border border-sky-300 text-blue-800 text-xs font-extrabold">رادار المواهب الشخصي</span>
+          <h2 class="proj-title text-2xl sm:text-3xl font-black text-sky-950 mt-2">إزاي أكتشف مواهبي الحقيقية؟</h2>
+          <p class="proj-text-lg text-sky-900 text-sm sm:text-base font-medium mt-2">
+            في علم النفس، الموهبة مش بس "رسم أو كورة". قيّم نفسك في الـ ٤ إشارات دول واكتب حاجة بتحصل معاك في كل إشارة عشان يطلع لك تحليل سريع لمواهبك:
+          </p>
+        </div>
+
+        <!-- 4 بطاقات إشارات علم النفس -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="signalsGrid">
+          <!-- الإشارة 1 -->
+          <div class="glass-card-inner rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-200 text-blue-800 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-hourglass-half"></i>
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-lg text-sky-950">١. الاستمتاع (Flow)</h3>
+                  <p class="text-xs text-sky-700 font-semibold">حاجة بتعملها وتنسى الوقت ومش بتحس إنها واجب</p>
+                </div>
+              </div>
+              <span id="score-flow-label" class="text-blue-700 font-black text-sm bg-sky-100 px-2.5 py-1 rounded-lg">٣ / ٥</span>
+            </div>
+            <input type="range" min="1" max="5" value="3" oninput="updateSignal('flow', this.value)" class="w-full accent-blue-600 cursor-pointer">
+            <input type="text" id="input-flow" placeholder="مثال: تركيب حاجات، شرح درس لصاحبي، تصميم..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sky-300 text-sky-950 text-sm placeholder-sky-400 focus:outline-none focus:border-blue-500">
+          </div>
+
+          <!-- الإشارة 2 -->
+          <div class="glass-card-inner rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-200 text-blue-900 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-feather-pointed"></i>
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-lg text-sky-950">٢. السهولة النسبية</h3>
+                  <p class="text-xs text-sky-700 font-semibold">حاجة بتفهمها أو تعملها أسرع من صحابك</p>
+                </div>
+              </div>
+              <span id="score-ease-label" class="text-blue-700 font-black text-sm bg-sky-100 px-2.5 py-1 rounded-lg">٣ / ٥</span>
+            </div>
+            <input type="range" min="1" max="5" value="3" oninput="updateSignal('ease', this.value)" class="w-full accent-blue-600 cursor-pointer">
+            <input type="text" id="input-ease" placeholder="مثال: حفظ الألحان، حل الألغاز، تنظيم الألعاب..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sky-300 text-sky-950 text-sm placeholder-sky-400 focus:outline-none focus:border-blue-500">
+          </div>
+
+          <!-- الإشارة 3 -->
+          <div class="glass-card-inner rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-cyan-200 text-cyan-900 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-comments"></i>
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-lg text-sky-950">٣. كلام الناس حواليك</h3>
+                  <p class="text-xs text-sky-700 font-semibold">حاجة أهلك أو صحابك دايماً يطلبوك فيها</p>
+                </div>
+              </div>
+              <span id="score-feedback-label" class="text-blue-700 font-black text-sm bg-sky-100 px-2.5 py-1 rounded-lg">٣ / ٥</span>
+            </div>
+            <input type="range" min="1" max="5" value="3" oninput="updateSignal('feedback', this.value)" class="w-full accent-blue-600 cursor-pointer">
+            <input type="text" id="input-feedback" placeholder="مثال: بيقولولي إنت بتهدّي الخناقات / دمك خفيف..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sky-300 text-sky-950 text-sm placeholder-sky-400 focus:outline-none focus:border-blue-500">
+          </div>
+
+          <!-- الإشارة 4 -->
+          <div class="glass-card-inner rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-200 text-indigo-900 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-magnifying-glass-chart"></i>
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-lg text-sky-950">٤. الفضول المتكرر</h3>
+                  <p class="text-xs text-sky-700 font-semibold">حاجة بتحب تبحث عنها أو تتفرج عليها بنفسك</p>
+                </div>
+              </div>
+              <span id="score-curiosity-label" class="text-blue-700 font-black text-sm bg-sky-100 px-2.5 py-1 rounded-lg">٣ / ٥</span>
+            </div>
+            <input type="range" min="1" max="5" value="3" oninput="updateSignal('curiosity', this.value)" class="w-full accent-blue-600 cursor-pointer">
+            <input type="text" id="input-curiosity" placeholder="مثال: برمجة ألعاب، تجارب علمية، قصص تاريخية..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sky-300 text-sky-950 text-sm placeholder-sky-400 focus:outline-none focus:border-blue-500">
+          </div>
+        </div>
+
+        <!-- زر تحليل الرادار -->
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <button onclick="analyzeRadar()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-l from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-extrabold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
+            اكتشف خريطة مواهبي الآن
+          </button>
+
+          <span class="text-xs sm:text-sm text-sky-900 font-bold">
+            <i class="fa-solid fa-star text-amber-500 ml-1"></i>
+            تذكّر مثل الوزنات (متى ٢٥): ربنا مش بيسألك معاك كام وزنة، بيسألك شغّلتها إزاي!
+          </span>
+        </div>
+
+        <!-- نتيجة تحليل الرادار -->
+        <div id="radarResultBox" class="hidden mt-6 p-5 rounded-2xl bg-sky-50 border-2 border-blue-400 fade-in">
+          <h4 class="text-lg font-black text-blue-800 mb-2"><i class="fa-solid fa-bullseye ml-2"></i>نتيجة رادار مواهبك:</h4>
+          <p id="radarResultText" class="text-sky-950 font-semibold text-sm sm:text-base leading-relaxed"></p>
+        </div>
+
+        <!-- أدوات تكنولوجية وعملية لاكتشاف وتنمية المواهب -->
+        <div class="mt-8 pt-6 border-t border-sky-200">
+          <h3 class="text-lg sm:text-xl font-black text-sky-950 mb-4">
+            <i class="fa-solid fa-laptop-code ml-2 text-blue-600"></i>
+            أفكار من التكنولوجيا وعلم النفس لتنمية موهبتك:
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-sky-50/90 border border-sky-200">
+              <div class="text-blue-700 font-extrabold mb-1"><i class="fa-solid fa-palette ml-1"></i> التصميم والإبداع البصري</div>
+              <p class="text-xs sm:text-sm text-sky-900 leading-relaxed">استخدم تطبيقات مثل <strong>Canva</strong> أو الرسم الرقمي لتصميم آيات أو بوسترات تشجع صحابك في الفصل.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-sky-50/90 border border-sky-200">
+              <div class="text-sky-800 font-extrabold mb-1"><i class="fa-solid fa-gamepad ml-1"></i> البرمجة والتفكير المنطقي</div>
+              <p class="text-xs sm:text-sm text-sky-900 leading-relaxed">جرّب منصات مثل <strong>Scratch</strong> لصناعة لعبة بسيطة تحكي قصة كتابية أو تحدي أخلاقي.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-sky-50/90 border border-sky-200">
+              <div class="text-indigo-800 font-extrabold mb-1"><i class="fa-solid fa-microphone-lines ml-1"></i> التواصل والتشجيع</div>
+              <p class="text-xs sm:text-sm text-sky-900 leading-relaxed">سجّل بودكاست قصير (دقيقة واحدة) بصوتك مع صحابك عن فكرة حلوة أو موقف تعلمتم منه.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- القسم الثالث: اختبار المواقف على الشاشة (4 مواقف)          -->
+    <!-- ========================================================= -->
+    <section id="section-situations" class="module-section hidden fade-in space-y-6">
+      <div class="glass-panel rounded-3xl p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-100 border border-sky-300 text-blue-800 text-xs font-extrabold">تقييم ذاتي بدون أحكام</span>
+            <h2 class="proj-title text-2xl sm:text-3xl font-black text-sky-950 mt-2">اختبار المواقف على الشاشة</h2>
+            <p class="text-sky-800 font-semibold text-xs sm:text-sm mt-1">اختر رد فعلك الحقيقي (أو اكتب اختيارك في ورقتك) وفي الآخر شوف خريطة استعدادك!</p>
+          </div>
+
+          <!-- تبديل طريقة العرض: موقف بموقف للشاشة أو الكل معاً -->
+          <div class="flex items-center gap-2 bg-sky-100 p-1.5 rounded-2xl border border-sky-300">
+            <button onclick="setSituationView('single')" id="sitViewSingle" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold text-xs transition">موقف بموقف (للشاشة)</button>
+            <button onclick="setSituationView('all')" id="sitViewAll" class="px-3 py-1.5 rounded-xl text-sky-900 font-bold text-xs transition">عرض الكل</button>
+          </div>
+        </div>
+
+        <!-- حاوية المواقف -->
+        <div id="situationsContainer" class="space-y-5"></div>
+
+        <!-- أزرار التحكم والنتيجة -->
+        <div class="mt-6 pt-5 border-t border-sky-200 flex flex-wrap items-center justify-between gap-3">
+          <div id="sitSingleNav" class="flex items-center gap-2">
+            <button onclick="changeSituationStep(-1)" id="prevSitBtn" class="px-4 py-2.5 rounded-xl bg-sky-100 border border-sky-300 text-sky-950 font-bold text-sm disabled:opacity-40">السابق</button>
+            <span id="sitCounter" class="text-sm font-extrabold text-blue-800 px-2">موقف ١ / ٤</span>
+            <button onclick="changeSituationStep(1)" id="nextSitBtn" class="px-4 py-2.5 rounded-xl bg-blue-600 border border-blue-700 text-white font-bold text-sm disabled:opacity-40">التالي</button>
+          </div>
+
+          <button onclick="calculateSituationsScore()" class="px-6 py-3 rounded-2xl bg-gradient-to-l from-sky-500 to-blue-600 text-white font-extrabold text-sm sm:text-base shadow-lg hover:scale-[1.01] transition">
+            <i class="fa-solid fa-map-location-dot ml-2 text-amber-300"></i>
+            اعرض خريطة استعدادي
+          </button>
+        </div>
+
+        <!-- نتيجة خريطة الاستعداد -->
+        <div id="situationsResult" class="hidden mt-6 p-6 rounded-2xl bg-sky-50 border-2 border-blue-500 fade-in"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- القسم الرابع: اختبار الشخصية (إنت أي نوع من الأبطال؟)     -->
+    <!-- ========================================================= -->
+    <section id="section-personality" class="module-section hidden fade-in space-y-6">
+      <div class="glass-panel rounded-3xl p-5 sm:p-8">
+        <div class="mb-6">
+          <span class="px-3 py-1 rounded-full bg-sky-100 border border-sky-300 text-blue-800 text-xs font-extrabold">اعرف بصمتك المميزة</span>
+          <h2 class="proj-title text-2xl sm:text-3xl font-black text-sky-950 mt-2">اختبار الشخصية: إنت أي نوع من الأبطال؟</h2>
+          <p class="text-sky-800 font-semibold text-xs sm:text-sm mt-1">جاوب على ٤ أسئلة سريعة عشان تطلع لك «بطاقة تميّزي» الخاصة بيك!</p>
+        </div>
+
+        <div id="personalityQuestionsList" class="space-y-5"></div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button onclick="generateHeroCard()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-l from-sky-500 to-blue-600 text-white font-extrabold text-sm sm:text-base shadow-lg hover:brightness-105 transition flex items-center gap-2">
+            <i class="fa-solid fa-id-card-clip text-amber-300"></i>
+            اصنع بطاقة تميّزي الآن
+          </button>
+          <button onclick="resetPersonality()" class="px-4 py-3 rounded-2xl bg-sky-100 border border-sky-300 text-sky-900 text-xs sm:text-sm font-bold hover:bg-sky-200">
+            إعادة الاختبار
+          </button>
+        </div>
+
+        <!-- بطاقة تميزي القابلة للطباعة -->
+        <div id="heroResultWrapper" class="hidden mt-8 fade-in">
+          <div id="heroPrintableCard" class="print-only-area p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-sky-100 via-white to-blue-100 border-2 border-blue-500 shadow-xl relative overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-sky-300 pb-4 mb-5">
+              <div class="flex items-center gap-3">
+                <div id="heroIconBox" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center text-2xl font-black shadow-md">
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-extrabold text-blue-700 uppercase tracking-wider">بطاقة تميّزي • أبديتي</span>
+                  <h3 id="heroTitleText" class="text-xl sm:text-2xl font-black text-sky-950">البصري / المبدع</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold">
+                رؤيا ٣ : ٨
+              </span>
+            </div>
+
+            <div class="space-y-4 text-sm sm:text-base">
+              <p id="heroDescText" class="text-sky-950 font-semibold leading-relaxed"></p>
+              <div class="p-4 rounded-2xl bg-white/90 border border-sky-300">
+                <span class="text-blue-700 font-extrabold block mb-1"><i class="fa-solid fa-cloud-sun ml-1 text-amber-500"></i> إزاي أستخدم تميّزي للسما الأسبوع ده؟</span>
+                <p id="heroHeavenTip" class="text-sky-950 font-bold"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-3 no-print">
+            <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm flex items-center gap-2 shadow">
+              <i class="fa-solid fa-print"></i>
+              طباعة البطاقة
+            </button>
+            <button onclick="copyHeroSummary()" class="px-5 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 border border-sky-300 text-sky-950 font-bold text-sm flex items-center gap-2">
+              <i class="fa-solid fa-copy"></i>
+              نسخ النتيجة
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- القسم الخامس: لعبة التركيز والقرار الحر + تحدي الـ 7 أيام -->
+    <!-- ========================================================= -->
+    <section id="section-challenge" class="module-section hidden fade-in space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- الجزء الأيمن: لعبة التركيز والقرار الحر -->
+        <div class="glass-panel rounded-3xl p-5 sm:p-7 flex flex-col justify-between no-print">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-sky-100 border border-sky-300 text-blue-800 text-xs font-extrabold">لعبة تفاعلية</span>
+              <span class="text-sm font-extrabold text-sky-900">النقاط: <span id="gameScore" class="text-blue-700 text-lg">0</span></span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-sky-950">لعبة «صاحب القرار»</h2>
+            <p class="text-sky-900 text-xs sm:text-sm font-medium mt-1 leading-relaxed">
+              مستوحاة من لعبة التمييز في الدرس: اضغط على الزر السماوي <strong>فقط</strong> لما تظهر علامة <span class="text-blue-700 font-extrabold">«باب مفتوح ✨»</span>! لو ظهرت خدعة أو إشارة حمراء، امسك نفسك ومتضغطش!
+            </p>
+          </div>
+
+          <!-- ساحة اللعبة -->
+          <div class="my-6 p-6 rounded-2xl bg-sky-50/95 border-2 border-sky-200 text-center space-y-4">
+            <div id="gameSignalDisplay" class="h-28 rounded-2xl bg-white border border-sky-200 flex flex-col items-center justify-center transition-all duration-150">
+              <i id="gameSignalIcon" class="fa-solid fa-play text-3xl text-blue-600 mb-2"></i>
+              <span id="gameSignalText" class="text-lg sm:text-xl font-black text-sky-950">جاهز تختبر تركيزك؟</span>
+            </div>
+
+            <div class="flex items-center justify-center gap-3">
+              <button id="gameActionBtn" onclick="handleGameClick()" disabled class="w-full py-4 rounded-2xl bg-gradient-to-l from-sky-500 to-blue-600 disabled:bg-sky-200 disabled:text-sky-500 text-white font-black text-lg shadow-lg transition active:scale-95">
+                اضغط هنا عند الباب المفتوح!
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-sky-900 font-bold">
+              <span>الوقت المتبقي: <strong id="gameTimer" class="text-blue-700">20</strong> ث</span>
+              <button onclick="startFocusGame()" id="startGameBtn" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold transition">
+                ابدأ الجولة
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-sky-100/90 border border-sky-300 text-xs text-sky-950 font-semibold">
+            <i class="fa-solid fa-shield-halved ml-1 text-blue-600"></i>
+            <strong>رسالة اللعبة:</strong> مش كل حاجة بيعملها اللي حوالينا صح.. انتباهك وقرارك الشخصي هما سر تميّزك!
+          </div>
+        </div>
+
+        <!-- الجزء الأيسر: بطاقة تحدي الأسبوع (7 أيام) القابلة للطباعة -->
+        <div id="weeklyChallengeCard" class="glass-panel print-only-area rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-sky-100 border border-sky-300 text-blue-800 text-xs font-extrabold">تدريب عملي • ٧ أيام</span>
+              <i class="fa-solid fa-calendar-check text-blue-600 text-xl"></i>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-sky-950">تحدي الاستعداد الأسبوعي</h2>
+            <p class="text-sky-900 font-medium text-xs sm:text-sm">اختار سلوك واحد حلو تتمرن عليه، وسلوك واحد تبطّله الأسبوع ده:</p>
+
+            <!-- اسم البطل -->
+            <div>
+              <label class="block text-xs font-extrabold text-blue-800 mb-1">اسم البطل / البطلة:</label>
+              <input type="text" id="challengerName" placeholder="اكتب اسمك هنا..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sky-300 text-sky-950 text-sm focus:outline-none focus:border-blue-500">
+            </div>
+
+            <!-- سلوك أبدأه -->
+            <div>
+              <label class="block text-xs font-extrabold text-blue-800 mb-1">
+                <i class="fa-solid fa-circle-plus ml-1 text-sky-600"></i>
+                سلوك حلو هتدرّب عليه (مثال: كلمة تشجيع، مساعدة في البيت، صلاة قبل النوم):
+              </label>
+              <input type="text" id="goodHabitInput" placeholder="اكتب التدريب الإيجابي..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sky-300 text-sky-950 text-sm focus:outline-none focus:border-blue-500">
+            </div>
+
+            <!-- سلوك أوقفه -->
+            <div>
+              <label class="block text-xs font-extrabold text-indigo-800 mb-1">
+                <i class="fa-solid fa-circle-minus ml-1 text-rose-500"></i>
+                سلوك غلط هوقّفه (مثال: الشتيمة، الخناق وقت اللعب، التأجيل):
+              </label>
+              <input type="text" id="stopHabitInput" placeholder="اكتب السلوك اللي هتبطّله..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sky-300 text-sky-950 text-sm focus:outline-none focus:border-blue-500">
+            </div>
+
+            <!-- متتبع الأيام السبعة -->
+            <div class="pt-2">
+              <span class="block text-xs font-extrabold text-blue-800 mb-2">علّم على كل يوم تنجح فيه (ولو وقعت في يوم، كمّل تاني يوم عادي!):</span>
+              <div class="grid grid-cols-7 gap-1.5" id="daysTrackerGrid"></div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-sky-200 flex flex-wrap items-center justify-between gap-2 no-print">
+            <button onclick="saveChallengeLocal()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-floppy-disk"></i>
+              حفظ التحدي
+            </button>
+
+            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-print"></i>
+              طباعة ورقة التحدي
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- منطق التطبيق الكامل والتفاعلي -->
+  <script>
+    /* =====================================================================
+       1. بيانات رحلة الحوار الخماسية (Interactive 5-Step Dialogue)
+       ===================================================================== */
+    const dialogueSteps = [
+      {
+        step: 1,
+        tag: "بداية الحوار • كسر الجليد",
+        icon: "fa-house-chimney-user",
+        question: "لو بكرة في شخصية مهمة جداً أو قدوة بتحبها جاية تزورك في البيت... مين هي الشخصية دي؟",
+        prompt: "اسمع إجابات الأولاد بحماس (لاعب كورة، عالم، صانع محتوى، شخصية تاريخية...) واسألهم: إيه أول إحساس هيجيلك أول ما تعرف الخبر؟",
+        promptsList: [
+          "هل هتفرح وتتحمس ولا هتتوتر؟",
+          "إزاي خبر زيارة الضيف بيغيّر جو البيت كله قبل ما يوصل؟"
+        ],
+        insightTitle: "الرابط النفسي والروحي للخادم:",
+        insightText: "مجرّد معرفتنا إن في «ضيف مهم» جاي بيغيّر أولوياتنا فوراً. في درسنا النهاردة (المجيء الثاني)، إحنا مستنيين ربنا يسوع مش كغريب، لكن كأب وحبيب جاي ياخدنا معاه للسما!"
+      },
+      {
+        step: 2,
+        tag: "خطوة الاستعداد العملي",
+        icon: "fa-list-check",
+        question: "طيب... هتستعد للزيارة دي إزاي؟ إيه أول ٣ حاجات هتعملها؟",
+        prompt: "خلّي الأولاد يقولوا خطوات واقعية مش كلام محفوظ: ترتّب أوضتك؟ تجهّز ضيافة؟ تظبط لبسك؟ تخلّص اللي وراك بدري؟",
+        promptsList: [
+          "الفرق بين اللي استعد بدري واللي ساب كل حاجة لآخر دقيقة!",
+          "هل الاستعداد بيخلّيك خايف من الزيارة ولا مستنيها بفرح؟"
+        ],
+        insightTitle: "زاوية علم النفس (Psychology Insight):",
+        insightText: "في علم النفس، «الاستعداد الحقيقي» هو أقوى علاج للقلق والتوتر. الشخص المستعد بيدخل الامتحان أو المقابلة وهو واثق ومبسوط، أما اللي بيأجّل فبيعيش في خوف من المفاجأة."
+      },
+      {
+        step: 3,
+        tag: "قلب الدرس • السماء مصدر تميّزي",
+        icon: "fa-door-open",
+        question: "هتستعد إزاي للمسيح في مجيئه الثاني؟ وإزاي ده يخلّيك «مميّز» وسط صحابك؟",
+        prompt: "الاستعداد للمسيح مش معناه نقعد ساكتين، معناه نعيش بتميّز في تصرفاتنا وحواسنا كل يوم لأن عينينا على السما.",
+        promptsList: [
+          "لساني: بيشجّع ويصلّي ولا بيشتم ويكذب؟",
+          "إيديّ: بتساعد في البيت وتشارك اللعب ولا بتضرب وتتعصب؟",
+          "آية الدرس: «أنا عارف أعمالك. هأنذا قد جعلت أمامك باباً مفتوحاً...» (رؤ ٣: ٨)"
+        ],
+        insightTitle: "الربط الروحي (منهج 6 ابتدائي):",
+        insightText: "سر تميّز القديسين والشهداء إن السماء كانت هدفهم الواضح؛ فماكانوش بيقلدوا الغلط لمجرد إن الكل بيعمله. لما السماء تبقى هدفي، تصرفاتي بتبقى راقية ومليانة فرح وسلام."
+      },
+      {
+        step: 4,
+        tag: "استثمار الوزنات",
+        icon: "fa-gem",
+        question: "إنت بقى... مواهبك إيه؟ وإزاي تستخدمها عشان تفرّح اللي حواليك؟",
+        prompt: "وسّع نظرتهم للموهبة: الموهبة مش بس رسم أو كورة! ممكن تكون شاطر في تهدئة الخناقات، تنظيم الوقت، الشرح لصحابك، أو خفة الدم الطيبة.",
+        promptsList: [
+          "تفتكر ليه ربنا ادّى كل واحد فينا مواهب مختلفة عن التاني؟",
+          "إزاي موهبة الكمبيوتر أو الرسم أو الرياضة ممكن تقرّب صحابك لربنا؟"
+        ],
+        insightTitle: "جولة كتابية (مثل الوزنات - متى ٢٥: ١٤-٣٠):",
+        insightText: "صاحب الوزنات كافأ اللي اشتغل وتاجر بوزناته حتى لو كانت قليلة، وعاتب اللي خاف ودفن وزنته في التراب. الكسل أو استخدام شطارتك في مضايقة غيرك هو «دفن للوزنة»."
+      },
+      {
+        step: 5,
+        tag: "بداية الاكتشاف العملي",
+        icon: "fa-compass",
+        question: "سؤال مهم: لو أنا لسه مش عارف مواهبي... إزاي أكتشفها أصلاً؟",
+        prompt: "علم النفس والتكنولوجيا بيدّونا ٤ إشارات واضحة تكشف مواهبك المدفونة جواك:",
+        promptsList: [
+          "١. الاستمتاع (Flow): الحاجة اللي بتعملها وتنسى الوقت.",
+          "٢. السهولة: الحاجة اللي بتلقطها وتفهمها بسرعة.",
+          "٣. كلام الناس: الحاجة اللي صحابك وأهلك دايماً يشكروا فيها.",
+          "٤. الفضول: الحاجة اللي بتحب تدور عليها وتتعلمها لوحدك."
+        ],
+        insightTitle: "الخطوة التالية في الدرس:",
+        insightText: "يلا ننتقل دلوقتي لـ «مكتشف المواهب» و«اختبار المواقف» و«اختبار الشخصية» عشان كل بطل فيكم يكتشف بصمته الحقيقية!"
+      }
+    ];
+
+    let currentDialogueIdx = 0;
+    let showServantTip = false;
+
+    function renderDialogue() {
+      const data = dialogueSteps[currentDialogueIdx];
+      document.getElementById('dialogueStepBadge').textContent = `المحطة ${data.step} من ${dialogueSteps.length}`;
+
+      // تحديث النقاط
+      const dotsContainer = document.getElementById('dialogueDots');
+      dotsContainer.innerHTML = dialogueSteps.map((s, idx) => `
+        <button onclick="goToDialogue(${idx})" class="h-3 rounded-full transition-all ${idx === currentDialogueIdx ? 'w-8 bg-blue-600' : 'w-3 bg-sky-300 hover:bg-sky-400'}" title="المحطة ${s.step}"></button>
+      `).join('');
+
+      // بناء البطاقة
+      const promptsHtml = data.promptsList.map(item => `
+        <li class="flex items-start gap-2.5 bg-sky-50/90 p-3 rounded-xl border border-sky-200">
+          <i class="fa-solid fa-check-circle text-blue-600 mt-1"></i>
+          <span class="proj-text-lg text-sky-950 text-sm sm:text-base font-bold">${item}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('dialogueCardContent').innerHTML = `
+        <div class="fade-in space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center text-xl sm:text-2xl shadow-md shrink-0">
+              <i class="fa-solid ${data.icon}"></i>
+            </div>
+            <div>
+              <span class="text-xs sm:text-sm font-extrabold text-blue-700">${data.tag}</span>
+              <h2 class="proj-title text-xl sm:text-3xl font-black text-sky-950 leading-snug mt-0.5">${data.question}</h2>
+            </div>
+          </div>
+
+          <p class="proj-text-lg text-sky-950 text-sm sm:text-lg font-semibold leading-relaxed bg-sky-50 p-4 rounded-2xl border-r-4 border-blue-500">
+            ${data.prompt}
+          </p>
+
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${promptsHtml}
+          </ul>
+
+          <div id="servantTipBox" class="${showServantTip ? '' : 'hidden'} p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 fade-in">
+            <h4 class="font-black text-amber-900 text-sm sm:text-base mb-1">
+              <i class="fa-solid fa-brain ml-1.5 text-amber-600"></i>${data.insightTitle}
+            </h4>
+            <p class="text-sky-950 font-semibold text-sm sm:text-base leading-relaxed">${data.insightText}</p>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('prevDialogueBtn').disabled = currentDialogueIdx === 0;
+      document.getElementById('nextDialogueBtn').innerHTML = currentDialogueIdx === dialogueSteps.length - 1
+        ? `انتقل لمكتشف المواهب <i class="fa-solid fa-arrow-left mr-2"></i>`
+        : `التالي <i class="fa-solid fa-arrow-left mr-2"></i>`;
+    }
+
+    function nextDialogue() {
+      if (currentDialogueIdx < dialogueSteps.length - 1) {
+        currentDialogueIdx++;
+        renderDialogue();
+      } else {
+        switchTab('talents');
+      }
+    }
+
+    function prevDialogue() {
+      if (currentDialogueIdx > 0) {
+        currentDialogueIdx--;
+        renderDialogue();
+      }
+    }
+
+    function goToDialogue(idx) {
+      currentDialogueIdx = idx;
+      renderDialogue();
+    }
+
+    function toggleServantTip() {
+      showServantTip = !showServantTip;
+      const box = document.getElementById('servantTipBox');
+      if (box) box.classList.toggle('hidden', !showServantTip);
+      document.getElementById('servantTipBtnText').textContent = showServantTip
+        ? 'إخفاء زاوية علم النفس والربط'
+        : 'إظهار زاوية علم النفس والربط الروحي';
+    }
+
+    /* =====================================================================
+       2. منطق مكتشف المواهب (Radar)
+       ===================================================================== */
+    const signalScores = { flow: 3, ease: 3, feedback: 3, curiosity: 3 };
+    const signalNames = {
+      flow: 'الاستمتاع والاندماج (Flow)',
+      ease: 'السهولة وسرعة التعلم',
+      feedback: 'شهادة الناس اللي حواليك',
+      curiosity: 'الفضول وحب الاستكشاف'
+    };
+
+    function updateSignal(key, val) {
+      signalScores[key] = parseInt(val, 10);
+      document.getElementById(`score-${key}-label`).textContent = `${val} / 5`;
+    }
+
+    function analyzeRadar() {
+      let topKey = 'flow';
+      let maxVal = -1;
+      for (const k in signalScores) {
+        if (signalScores[k] > maxVal) {
+          maxVal = signalScores[k];
+          topKey = k;
+        }
+      }
+
+      const customNote = document.getElementById(`input-${topKey}`).value.trim();
+      const box = document.getElementById('radarResultBox');
+      const text = document.getElementById('radarResultText');
+
+      let message = `أقوى بوابة لاكتشاف موهبتك حالياً هي: <strong class="text-blue-700">${signalNames[topKey]}</strong> (بتقييم ${maxVal}/5). `;
+      if (customNote) {
+        message += `<br>إنت كتبت إنك بتتميز في: <span class="px-2 py-0.5 rounded bg-sky-200 text-sky-950 font-black">«${customNote}»</span> — دي وزنة حقيقية ربنا حطها في إيدك! جرّب الأسبوع ده تستخدمها في إنك تفرّح حد أو تساعد صاحبك.`;
+      } else {
+        message += `<br>نصيحة: اكتب مثال واحد جوا خانة «${signalNames[topKey]}» عشان تحدد موهبتك بدقة وتبدأ تشغّلها لمجد ربنا.`;
+      }
+
+      text.innerHTML = message;
+      box.classList.remove('hidden');
+      showToast('تم تحليل رادار مواهبك بنجاح!');
+    }
+
+    /* =====================================================================
+       3. منطق اختبار المواقف على الشاشة (4 مواقف)
+       ===================================================================== */
+    const situationsData = [
+      {
+        id: 0,
+        title: "الموقف ١: الكمبيوتر والجيمز مع أخوك أو صاحبك",
+        scenario: "إنت مندمج جداً في لعبة على الكمبيوتر أو الموبايل، وأخوك الصغير أو صاحبك جه وطلب يلعب دور معاك.",
+        options: [
+          { key: "أ", text: "أتعصب وأتخانق معاه وأرفض أسيب الجهاز.", points: 0 },
+          { key: "ب", text: "أقسم الوقت بهدوء وأسيبه يلعب دور أو أعلّمه حركة جديدة في اللعبة.", points: 2 },
+          { key: "ج", text: "أقفل اللعبة وأقوم متضايق من غير ما أتكلم.", points: 1 }
+        ]
+      },
+      {
+        id: 1,
+        title: "الموقف ٢: لما تغلط وتخاف من اللوم",
+        scenario: "كسرت حاجة بالغلط أو نسيت تعمل واجب مهم، وممكن تتعاقب أو تتلام قدام الكل.",
+        options: [
+          { key: "أ", text: "أكذب أو أرمي الغلط على حد تاني عشان أخلّص نفسي.", points: 0 },
+          { key: "ب", text: "أعترف بصدق وأقول «أنا آسف، غلطت» وأحاول أصلّح الموقف.", points: 2 },
+          { key: "ج", text: "أتهرب وأعمل نفسي مش واخد بالي.", points: 1 }
+        ]
+      },
+      {
+        id: 2,
+        title: "الموقف ٣: لخبطة في الفصل أو الفريق",
+        scenario: "في نشاط جماعي أو لعبة في الفصل، والكل بيتكلم في نفس الوقت ومفيش نظام.",
+        options: [
+          { key: "أ", text: "أزعق وأفرض رأيي بالعافية على الباقيين.", points: 0 },
+          { key: "ب", text: "أقترح فكرة منظمة بهدوء أو أساعد زميلي اللي مش فاهم عشان ننجح سوا.", points: 2 },
+          { key: "ج", text: "أقعد على جنب وأقول مليش دعوة بيهم.", points: 1 }
+        ]
+      },
+      {
+        id: 3,
+        title: "الموقف ٤: الكلام وقت الغضب",
+        scenario: "حد من صحابك ضايقك بكلمة مستفزة قدام زمايلكم.",
+        options: [
+          { key: "أ", text: "أرد بشتيمة أو إهانة أقوى عشان آخد حقي.", points: 0 },
+          { key: "ب", text: "آخد نفس عميق، أمسك لساني، وأقول له بهدوء إن الكلام ده يضايقني.", points: 2 },
+          { key: "ج", text: "أسكت وأكتم جوايا وأفضل شايل منه ومخاصمه.", points: 1 }
+        ]
+      }
+    ];
+
+    let situationAnswers = {};
+    let situationViewMode = 'single'; // 'single' or 'all'
+    let currentSituationIdx = 0;
+
+    function renderSituations() {
+      const container = document.getElementById('situationsContainer');
+      const itemsToRender = situationViewMode === 'single'
+        ? [situationsData[currentSituationIdx]]
+        : situationsData;
+
+      document.getElementById('sitSingleNav').classList.toggle('hidden', situationViewMode === 'all');
+      document.getElementById('sitCounter').textContent = `موقف ${currentSituationIdx + 1} / ${situationsData.length}`;
+      document.getElementById('prevSitBtn').disabled = currentSituationIdx === 0;
+      document.getElementById('nextSitBtn').disabled = currentSituationIdx === situationsData.length - 1;
+
+      container.innerHTML = itemsToRender.map(sit => {
+        const selectedOpt = situationAnswers[sit.id];
+        return `
+          <div class="glass-card-inner rounded-2xl p-5 sm:p-6 fade-in space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-extrabold text-blue-700">${sit.title}</span>
+              ${selectedOpt !== undefined ? '<span class="text-xs bg-sky-200 text-blue-900 px-2.5 py-0.5 rounded-full font-extrabold">تم الاختيار ✓</span>' : ''}
+            </div>
+            <p class="proj-text-lg text-sky-950 text-base sm:text-xl font-extrabold leading-relaxed">${sit.scenario}</p>
+            <div class="grid grid-cols-1 gap-2.5 pt-1">
+              ${sit.options.map((opt, oIdx) => {
+                const isSelected = selectedOpt === oIdx;
+                return `
+                  <button onclick="selectSituationOption(${sit.id}, ${oIdx})" class="proj-option text-right p-3.5 sm:p-4 rounded-xl border-2 transition flex items-center gap-3 ${isSelected ? 'bg-sky-100 border-blue-600 text-sky-950 shadow-md' : 'bg-white border-sky-200 text-sky-900 hover:bg-sky-50'}">
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm shrink-0 ${isSelected ? 'bg-blue-600 text-white' : 'bg-sky-100 text-blue-800'}">
+                      ${opt.key}
+                    </span>
+                    <span class="font-bold text-sm sm:text-base">${opt.text}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectSituationOption(sitId, optIdx) {
+      situationAnswers[sitId] = optIdx;
+      renderSituations();
+    }
+
+    function setSituationView(mode) {
+      situationViewMode = mode;
+      document.getElementById('sitViewSingle').className = mode === 'single'
+        ? 'px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold text-xs transition'
+        : 'px-3 py-1.5 rounded-xl text-sky-900 font-bold text-xs transition';
+      document.getElementById('sitViewAll').className = mode === 'all'
+        ? 'px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold text-xs transition'
+        : 'px-3 py-1.5 rounded-xl text-sky-900 font-bold text-xs transition';
+      renderSituations();
+    }
+
+    function changeSituationStep(delta) {
+      const next = currentSituationIdx + delta;
+      if (next >= 0 && next < situationsData.length) {
+        currentSituationIdx = next;
+        renderSituations();
+      }
+    }
+
+    function calculateSituationsScore() {
+      const answeredCount = Object.keys(situationAnswers).length;
+      if (answeredCount < situationsData.length) {
+        showToast(`جاوب على كل المواقف الأول (متبقي ${situationsData.length - answeredCount})`);
+        return;
+      }
+
+      let total = 0;
+      situationsData.forEach(sit => {
+        const chosenIdx = situationAnswers[sit.id];
+        total += sit.options[chosenIdx].points;
+      });
+
+      let levelTitle = "";
+      let levelMsg = "";
+      if (total >= 7) {
+        levelTitle = "بطل مستعد وقلبه على السما! 🌟";
+        levelMsg = "تصرفاتك بتعكس إنك واخد قرارك الشخصي ومش بتمشي ورا الغلط. كمّل في التميّز ده وشجّع صحابك!";
+      } else if (total >= 4) {
+        levelTitle = "على الطريق الصح ومحتاج شوية جرأة 🚀";
+        levelMsg = "عندك نية حلوة وبتحاول تبعد عن المشاكل، بس أحياناً بتسكت أو تتردد. الأسبوع ده اتدرب تاخد خطوة إيجابية أكتر!";
+      } else {
+        levelTitle = "نقطة بداية جديدة النهاردة 🌱";
+        levelMsg = "الدرجة دي مش حكم عليك، دي خريطة بتقولك فين الحتة اللي محتاجة تدريب. اختار موقف واحد بس وغيّر رد فعلك فيه الأسبوع ده!";
+      }
+
+      const resBox = document.getElementById('situationsResult');
+      resBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+          <h3 class="text-xl sm:text-2xl font-black text-blue-800">${levelTitle}</h3>
+          <span class="px-4 py-1 rounded-full bg-blue-600 text-white font-extrabold text-sm">نتيجتك: ${total} / 8</span>
+        </div>
+        <p class="text-sky-950 font-semibold text-sm sm:text-base leading-relaxed">${levelMsg}</p>
+      `;
+      resBox.classList.remove('hidden');
+      showToast('تم عرض خريطة استعدادك!');
+    }
+
+    /* =====================================================================
+       4. منطق اختبار الشخصية (4 أنواع من الأبطال)
+       ===================================================================== */
+    const personalityQuestions = [
+      {
+        q: "١. لما يكون عندك وقت فاضي، أكتر حاجة بتشدّك تعملها إيه؟",
+        options: [
+          { type: "visual", text: "أرسم، أصمّم صورة، أو أرتّب حاجة بشكل حلو." },
+          { type: "kinesthetic", text: "أتحرك، ألعب كورة، أجري، أو أجرّب حاجة بإيدي." },
+          { type: "social", text: "أتكلم مع صحابي، أشاركهم، أو أساعد حد في حاجة." },
+          { type: "analytical", text: "أفكر في لغز، أبرمج، أو أكتشف إزاي الحاجة بتشتغل." }
+        ]
+      },
+      {
+        q: "٢. صحابك في الفصل أكتر حاجة بيقولوها لك إيه؟",
+        options: [
+          { type: "visual", text: "«ذوقك حلو وعندك أفكار مبدعة»." },
+          { type: "kinesthetic", text: "«يلا بينا، إنت نشيط وسريع وجاهز دايماً»." },
+          { type: "social", text: "«إنت جدع وبتفرحنا وبتقف جنبنا»." },
+          { type: "analytical", text: "«إنت دماغك شغالة وبتعرف تحل المشاكل»." }
+        ]
+      },
+      {
+        q: "٣. لو حصل خلاف بين اتنين من صحابك، غالباً بتعمل إيه؟",
+        options: [
+          { type: "visual", text: "أعمل حاجة لطيفة أو أرسم حاجة تغيّر الجو وتلطف المود." },
+          { type: "kinesthetic", text: "أقترح نغيّر المكان أو نبدأ لعبة جديدة عشان يهدوا." },
+          { type: "social", text: "أسمع الاتنين وأحاول أصلّح بينهم بكلمة طيبة." },
+          { type: "analytical", text: "أشوف أصل المشكلة فين بالظبط وأقترح حل عملي عادل." }
+        ]
+      },
+      {
+        q: "٤. إيه أكتر جملة تحس إنها بتوصفك بجد؟",
+        options: [
+          { type: "visual", text: "«أقدر أخلّي أي حاجة شكلها أوضح وأجمل»." },
+          { type: "kinesthetic", text: "«أقدر أتحرك وأنفّذ بسرعة من غير كسل»." },
+          { type: "social", text: "«أقدر أفرّح الناس وأخلّي محدش يحس إنه لوحده»." },
+          { type: "analytical", text: "«أقدر أفهم، أنظّم، وأخطط صح»." }
+        ]
+      }
+    ];
+
+    const heroProfiles = {
+      visual: {
+        title: "البطل البصري / المبدع 🎨",
+        icon: "fa-palette",
+        desc: "ربنا مدّيك عين بتشوف الجمال وخيال واسع يقدر يحوّل أي فكرة بسيطة لحاجة مبهرة تلمس قلوب الناس.",
+        heavenTip: "استخدم موهبتك في الرسم أو التصميم أو الترتيب عشان تنشر فرح، تصمم آيات مشجعة، أو تخلّي بيتك وكنيستك أجمل!"
+      },
+      kinesthetic: {
+        title: "البطل الحركي / المُبادِر ⚡",
+        icon: "fa-bolt",
+        desc: "طاقتك وحركتك السريعة كنز كبير! إنت شخص عملي مش بتحب الكسل وبتعرف تنجز المهام بسرعة.",
+        heavenTip: "وجّه طاقتك في خدمة اللي حواليك: ساعد في البيت بنشاط، شارك في تنظيم الأنشطة، وامسك نفسك عن التسرع أو العصبية وقت اللعب."
+      },
+      social: {
+        title: "البطل الاجتماعي / المُفرِّح 🤝",
+        icon: "fa-heart",
+        desc: "موهبتك الحقيقية في قلبك الكبير وقدرتك على التواصل! إنت بتعرف تسمع، تشجّع، وتلمّ صحابك حواليك.",
+        heavenTip: "استخدم لسانك في التشجيع والصلح، وخد بالك من أي زميل وحيد أو مكسور عشان تفرّحه وتوصّله محبة المسيح."
+      },
+      analytical: {
+        title: "البطل التحليلي / المُنظِّم 🧠",
+        icon: "fa-chess-knight",
+        desc: "عقلك المنظّم وقدرتك على الفهم وحل الألغاز نعمة كبيرة! إنت بتعرف تفكر بهدوء قبل ما تاخد قرار.",
+        heavenTip: "استخدم ذكاءك في مساعدة زمايلك يفهموا دروسهم، ونظّم وقتك بين المذاكرة والصلاة واللعب عشان تبقى قدوة في الاستعداد."
+      }
+    };
+
+    let personalityAnswers = {};
+
+    function renderPersonalityQuestions() {
+      const list = document.getElementById('personalityQuestionsList');
+      list.innerHTML = personalityQuestions.map((item, qIdx) => `
+        <div class="glass-card-inner rounded-2xl p-5 space-y-3">
+          <h3 class="font-extrabold text-base sm:text-lg text-sky-950">${item.q}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${item.options.map((opt) => {
+              const active = personalityAnswers[qIdx] === opt.type;
+              return `
+                <button onclick="selectPersonalityOpt(${qIdx}, '${opt.type}')" class="text-right p-3.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition ${active ? 'bg-sky-100 border-blue-600 text-sky-950 shadow' : 'bg-white border-sky-200 text-sky-900 hover:bg-sky-50'}">
+                  <i class="fa-solid ${active ? 'fa-circle-check text-blue-600' : 'fa-circle text-sky-300'} ml-2"></i>
+                  ${opt.text}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectPersonalityOpt(qIdx, type) {
+      personalityAnswers[qIdx] = type;
+      renderPersonalityQuestions();
+    }
+
+    function generateHeroCard() {
+      if (Object.keys(personalityAnswers).length < personalityQuestions.length) {
+        showToast('جاوب على الـ ٤ أسئلة الأول عشان نطلع بطاقتك!');
+        return;
+      }
+
+      const counts = { visual: 0, kinesthetic: 0, social: 0, analytical: 0 };
+      Object.values(personalityAnswers).forEach(t => counts[t]++);
+
+      let winner = 'visual';
+      let max = -1;
+      for (const key in counts) {
+        if (counts[key] > max) {
+          max = counts[key];
+          winner = key;
+        }
+      }
+
+      const profile = heroProfiles[winner];
+      document.getElementById('heroIconBox').innerHTML = `<i class="fa-solid ${profile.icon}"></i>`;
+      document.getElementById('heroTitleText').textContent = profile.title;
+      document.getElementById('heroDescText').textContent = profile.desc;
+      document.getElementById('heroHeavenTip').textContent = profile.heavenTip;
+
+      document.getElementById('heroResultWrapper').classList.remove('hidden');
+      showToast('بطاقة تميّزك جاهزة!');
+    }
+
+    function resetPersonality() {
+      personalityAnswers = {};
+      document.getElementById('heroResultWrapper').classList.add('hidden');
+      renderPersonalityQuestions();
+    }
+
+    function copyHeroSummary() {
+      const title = document.getElementById('heroTitleText').textContent;
+      const tip = document.getElementById('heroHeavenTip').textContent;
+      const fullText = `بطاقة تميّزي (6 ابتدائي - أبديتي):\nنوع شخصيتي: ${title}\nتدريبي للسما: ${tip}`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = fullText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('تم نسخ بطاقتك للمشاركة!');
+    }
+
+    /* =====================================================================
+       5. لعبة التركيز والقرار الحر + متتبع تحدي الـ 7 أيام
+       ===================================================================== */
+    let gameActive = false;
+    let gameScore = 0;
+    let gameTimeLeft = 20;
+    let currentSignalIsTarget = false;
+    let gameTimerInterval = null;
+    let signalSwitchTimeout = null;
+
+    const fakeSignals = [
+      { text: "خدعة! امسك نفسك ✋", icon: "fa-hand", color: "text-rose-600" },
+      { text: "تقليد أعمى! متضغطش 🚫", icon: "fa-ban", color: "text-rose-600" },
+      { text: "استنى.. لسه مش دلوقتي ⏳", icon: "fa-hourglass", color: "text-blue-700" }
+    ];
+
+    function startFocusGame() {
+      clearInterval(gameTimerInterval);
+      clearTimeout(signalSwitchTimeout);
+
+      gameActive = true;
+      gameScore = 0;
+      gameTimeLeft = 20;
+      document.getElementById('gameScore').textContent = gameScore;
+      document.getElementById('gameTimer').textContent = gameTimeLeft;
+      document.getElementById('gameActionBtn').disabled = false;
+      document.getElementById('startGameBtn').textContent = "إعادة";
+
+      triggerNextSignal();
+
+      gameTimerInterval = setInterval(() => {
+        gameTimeLeft--;
+        document.getElementById('gameTimer').textContent = gameTimeLeft;
+        if (gameTimeLeft <= 0) {
+          endFocusGame();
+        }
+      }, 1000);
+    }
+
+    function triggerNextSignal() {
+      if (!gameActive) return;
+
+      const display = document.getElementById('gameSignalDisplay');
+      const iconEl = document.getElementById('gameSignalIcon');
+      const textEl = document.getElementById('gameSignalText');
+
+      // 45% فرصة ظهور الهدف الحقيقي "باب مفتوح"
+      currentSignalIsTarget = Math.random() < 0.45;
+
+      if (currentSignalIsTarget) {
+        display.className = "h-28 rounded-2xl bg-sky-100 border-2 border-blue-600 flex flex-col items-center justify-center transition-all duration-150 scale-[1.02]";
+        iconEl.className = "fa-solid fa-door-open text-3xl text-blue-600 mb-2";
+        textEl.textContent = "باب مفتوح ✨ اضغط الآن!";
+        textEl.className = "text-lg sm:text-xl font-black text-blue-800";
+      } else {
+        const fake = fakeSignals[Math.floor(Math.random() * fakeSignals.length)];
+        display.className = "h-28 rounded-2xl bg-rose-50 border border-rose-300 flex flex-col items-center justify-center transition-all duration-150";
+        iconEl.className = `fa-solid ${fake.icon} text-3xl ${fake.color} mb-2`;
+        textEl.textContent = fake.text;
+        textEl.className = `text-lg sm:text-xl font-extrabold ${fake.color}`;
+      }
+
+      const nextDelay = Math.floor(Math.random() * 650) + 850;
+      signalSwitchTimeout = setTimeout(triggerNextSignal, nextDelay);
+    }
+
+    function handleGameClick() {
+      if (!gameActive) return;
+
+      if (currentSignalIsTarget) {
+        gameScore += 10;
+        currentSignalIsTarget = false;
+        document.getElementById('gameSignalText').textContent = "برافو! قرار صح +10 🌟";
+      } else {
+        gameScore = Math.max(0, gameScore - 5);
+        document.getElementById('gameSignalText').textContent = "تسرّعت! ركّز أكتر -5 😅";
+      }
+      document.getElementById('gameScore').textContent = gameScore;
+    }
+
+    function endFocusGame() {
+      gameActive = false;
+      clearInterval(gameTimerInterval);
+      clearTimeout(signalSwitchTimeout);
+
+      document.getElementById('gameActionBtn').disabled = true;
+      const display = document.getElementById('gameSignalDisplay');
+      display.className = "h-28 rounded-2xl bg-sky-100 border-2 border-blue-500 flex flex-col items-center justify-center";
+      document.getElementById('gameSignalIcon').className = "fa-solid fa-trophy text-3xl text-amber-500 mb-2";
+      document.getElementById('gameSignalText').textContent = `انتهت الجولة! مجموعك: ${gameScore} نقطة`;
+      showToast(`عاش يا بطل! حققت ${gameScore} نقطة في التركيز!`);
+    }
+
+    /* متتبع الأيام السبعة */
+    let checkedDays = [false, false, false, false, false, false, false];
+    const dayLabels = ["يوم ١", "يوم ٢", "يوم ٣", "يوم ٤", "يوم ٥", "يوم ٦", "يوم ٧"];
+
+    function renderDaysTracker() {
+      const grid = document.getElementById('daysTrackerGrid');
+      grid.innerHTML = dayLabels.map((label, idx) => `
+        <button onclick="toggleDay(${idx})" class="py-2.5 px-1 rounded-xl border-2 text-center transition flex flex-col items-center gap-1 ${checkedDays[idx] ? 'bg-blue-600 border-sky-300 text-white font-black shadow' : 'bg-white border-sky-200 text-sky-900 font-bold hover:bg-sky-50'}">
+          <span class="text-[11px] sm:text-xs">${label}</span>
+          <i class="fa-solid ${checkedDays[idx] ? 'fa-circle-check text-base text-amber-300' : 'fa-circle text-sky-200 text-sm'}"></i>
+        </button>
+      `).join('');
+    }
+
+    function toggleDay(idx) {
+      checkedDays[idx] = !checkedDays[idx];
+      renderDaysTracker();
+    }
+
+    function saveChallengeLocal() {
+      try {
+        const data = {
+          name: document.getElementById('challengerName').value,
+          good: document.getElementById('goodHabitInput').value,
+          stop: document.getElementById('stopHabitInput').value,
+          days: checkedDays
+        };
+        localStorage.setItem('sundaySchoolGrade6Challenge', JSON.stringify(data));
+        showToast('تم حفظ تحدي الأسبوع على جهازك بنجاح!');
+      } catch (e) {
+        showToast('تم تجهيز بطاقة التحدي للطباعة!');
+      }
+    }
+
+    function loadChallengeLocal() {
+      try {
+        const raw = localStorage.getItem('sundaySchoolGrade6Challenge');
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.name) document.getElementById('challengerName').value = data.name;
+        if (data.good) document.getElementById('goodHabitInput').value = data.good;
+        if (data.stop) document.getElementById('stopHabitInput').value = data.stop;
+        if (Array.isArray(data.days) && data.days.length === 7) checkedDays = data.days;
+      } catch (e) {
+        // تجاهل في حال عدم توفر التخزين المحلي
+      }
+    }
+
+    /* =====================================================================
+       6. التحكم العام في الواجهة (Tabs, Projection Mode, Toast)
+       ===================================================================== */
+    function switchTab(tabKey) {
+      document.querySelectorAll('.module-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`section-${tabKey}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = btn.id === 'tab-challenge'
+          ? 'tab-btn col-span-2 sm:col-span-1 p-3 rounded-2xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 border border-sky-300 bg-white/80 text-sky-900 hover:bg-sky-100'
+          : 'tab-btn p-3 rounded-2xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 border border-sky-300 bg-white/80 text-sky-900 hover:bg-sky-100';
+      });
+
+      const activeBtn = document.getElementById(`tab-${tabKey}`);
+      activeBtn.className = tabKey === 'challenge'
+        ? 'tab-btn col-span-2 sm:col-span-1 p-3 rounded-2xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 border-2 border-blue-500 bg-gradient-to-b from-sky-500 to-blue-600 text-white shadow-lg'
+        : 'tab-btn p-3 rounded-2xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 border-2 border-blue-500 bg-gradient-to-b from-sky-500 to-blue-600 text-white shadow-lg';
+    }
+
+    function toggleProjectionMode() {
+      document.body.classList.toggle('projection-mode');
+      const isProj = document.body.classList.contains('projection-mode');
+      document.getElementById('projectionLabel').textContent = isProj ? 'الوضع العادي' : 'وضع الشاشة';
+      showToast(isProj ? 'تم تفعيل وضع العرض الكبير للشاشة 📺' : 'تم العودة للوضع العادي');
+    }
+
+    function toggleVerseBanner() {
+      document.getElementById('verseBanner').classList.toggle('hidden');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMessage').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3000);
+    }
+
+    // التهيئة عند تحميل الصفحة
+    window.onload = function () {
+      renderDialogue();
+      renderSituations();
+      renderPersonalityQuestions();
+      loadChallengeLocal();
+      renderDaysTracker();
+    };
+  </script>
+</body>
+</html>
